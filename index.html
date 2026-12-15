@@ -1,838 +1,633 @@
 <!doctype html>
-<html>
-  
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="shortcut icon" type="image/png" href="img/favicon.png"/>
-  <!--tailwindcss-->
+  <title>Victor Daniel Desenvolvedor de Software Fullstack</title>
+  <meta name="description" content="Portfólio de Victor Daniel Araújo Silva, desenvolvedor de software fullstack especializado em back-end (JavaScript, TypeScript, Java e PHP). Experiência, stack, projetos e formação.">
+  <meta name="theme-color" content="#006699">
+  <meta name="author" content="Victor Daniel Araújo Silva">
+  <link rel="canonical" href="https://danviel.dev/">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="shortcut icon" type="image/png" href="img/favicon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Victor Daniel">
+  <meta property="og:title" content="Victor Daniel Desenvolvedor de Software Fullstack">
+  <meta property="og:description" content="Eu sou o Victor Daniel Araújo Silva, desenvolvedor de software. Eu amo o que faço. Conheça minha stack, experiências e projetos.">
+  <meta property="og:url" content="https://danviel.dev/">
+  <meta property="og:image" content="https://danviel.dev/img/new-profile-photo.png">
+
+  <!-- Fontes (Nunito fonte da marca) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: "#006699",
+            brandstrong: "#005878",
+            ink: "#1d2b33",
+            inksoft: "#42565f",
+          },
+          fontFamily: {
+            sans: ["Nunito", "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
 
-  <!--site css-->
+  <!-- Design System -->
   <link rel="stylesheet" href="css/site.css">
-  <!--flickity css-->
-  <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
 
-  <title>Victor Daniel</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D2YNY3SEDY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-D2YNY3SEDY");
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Victor Daniel Araújo Silva",
+    "url": "https://danviel.dev/",
+    "jobTitle": "Desenvolvedor de Software Fullstack",
+    "email": "mailto:victordn.araujo@gmail.com",
+    "image": "https://danviel.dev/img/new-profile-photo.png",
+    "sameAs": [
+      "https://github.com/vdanviel",
+      "https://www.linkedin.com/in/victor-daniel-b0a5a4214/",
+      "https://www.instagram.com/danv.dev"
+    ]
+  }
+  </script>
 </head>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-D2YNY3SEDY"></script>
+<body class="font-sans text-ink antialiased">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <!-- Arco branco do background do site (largura total, topo, barriga para baixo) -->
+  <div class="site-arch" aria-hidden="true">
+    <svg viewBox="0 0 1440 512" preserveAspectRatio="none" focusable="false" aria-hidden="true"><path d="M0 0H1440V120Q720 300 0 120Z" fill="#ffffff"></path></svg>
+  </div>
 
-  gtag('config', 'G-D2YNY3SEDY');
-</script>
+  <!-- ============ Header / navegação ============ -->
+  <header class="site-header" data-header>
+    <nav class="container-x flex items-center justify-between gap-4 py-3" aria-label="Navegação principal">
+      <a href="/" aria-label="Victor Daniel página inicial" class="shrink-0 rounded-md">
+        <img src="img/logo.png" alt="" width="434" height="229" class="h-11 w-auto">
+      </a>
 
-<!-- modal para midias -->
-<div id="mediaModal" class="fixed inset-0 bg-white z-40 flex flex-col shadow-2xl overflow-hidden hidden">
-    
-    <button onclick="closeMediaModal()" class="absolute top-6 right-6 z-50 w-10 h-10 flex items-center justify-center bg-[#dae1e5] rounded-full pointer">
-        <span class="text-2xl">&times;</span>
-    </button>
+      <!-- Links desktop -->
+      <div class="hidden items-center gap-1 lg:flex">
+        <a class="nav-link" href="#sobre">Sobre</a>
+        <a class="nav-link" href="#experiencia">Experiência</a>
+        <a class="nav-link" href="#projetos">Projetos</a>
+        <a class="nav-link" href="#formacao">Formação</a>
+        <a class="nav-link text-brandstrong" href="https://drive.google.com/file/d/1UP5WPYKOxPEYs9XG2PMgCZe62dVl58Wn/view?usp=sharing" target="_blank" rel="noopener noreferrer">Visualize meu currículo</a>
+        <a class="btn btn--primary btn--sm ml-2" href="mailto:victordn.araujo@gmail.com">Fale comigo</a>
+      </div>
 
-    <div class="flex-1 overflow-y-auto p-6 md:p-10 custom-scrollbar mt-12 lg:mt-10">
-        
-        <div id="mediaList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Botão mobile -->
+      <button type="button" class="menu-toggle lg:hidden" data-menu-button aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu de navegação">
+        <svg data-icon-open xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
+        </svg>
+        <svg data-icon-close hidden xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"/>
+        </svg>
+      </button>
+    </nav>
 
-          <!-- midia aqui... -->
+    <!-- Menu mobile -->
+    <div id="menu-mobile" data-mobile-menu hidden class="lg:hidden">
+      <nav class="container-x flex flex-col items-stretch gap-1 pb-5 pt-1" aria-label="Navegação móvel">
+        <a class="nav-link justify-center" href="#sobre">Sobre</a>
+        <a class="nav-link justify-center" href="#experiencia">Experiência</a>
+        <a class="nav-link justify-center" href="#projetos">Projetos</a>
+        <a class="nav-link justify-center" href="#formacao">Formação</a>
+        <a class="nav-link justify-center text-brandstrong" href="https://drive.google.com/file/d/1UP5WPYKOxPEYs9XG2PMgCZe62dVl58Wn/view?usp=sharing" target="_blank" rel="noopener noreferrer">Visualize meu currículo</a>
+        <a class="btn btn--primary btn--sm mt-2 self-center" href="mailto:victordn.araujo@gmail.com">Fale comigo</a>
+      </nav>
+    </div>
+  </header>
 
+  <main id="conteudo">
+    <!-- ============ Hero ============ -->
+    <section class="container-x pt-14 lg:pt-24" aria-labelledby="titulo-hero">
+      <div class="grid items-center gap-14 lg:grid-cols-2 lg:gap-10">
+        <div>
+          <p class="text-lg font-extrabold text-brandstrong">Olá, visitante!</p>
+          <h1 id="titulo-hero" class="hero__title mt-3">
+            Desenvolvedor de software <span class="gradient-text">fullstack</span>
+          </h1>
+          <p class="mt-5 max-w-xl text-[length:var(--fs-lead)] leading-relaxed text-inksoft">
+            Eu sou o <strong class="text-ink">Victor Daniel Araújo Silva</strong>, desenvolvedor de
+            software especializado em back-end. Eu amo o que faço e entrego com confiança,
+            ponta-a-ponta da infraestrutura à interface.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a class="btn btn--primary" href="#projetos">Ver meus projetos</a>
+            <a class="btn btn--outline" href="mailto:victordn.araujo@gmail.com">Fale comigo</a>
+          </div>
+
+          <ul class="mt-9 flex items-center gap-3" aria-label="Redes sociais de Victor Daniel">
+            <li>
+              <a class="social-link" href="https://wa.me/5511997817780" target="_blank" rel="noopener noreferrer" aria-label="Victor Daniel no WhatsApp (abre em nova guia)">
+                <img src="img/whatsapp.png" alt="" width="40" height="40" loading="lazy">
+              </a>
+            </li>
+            <li>
+              <a class="social-link" href="https://github.com/vdanviel" target="_blank" rel="noopener noreferrer" aria-label="Victor Daniel no GitHub (abre em nova guia)">
+                <img src="img/github.png" alt="" width="40" height="40" loading="lazy">
+              </a>
+            </li>
+            <li>
+              <a class="social-link" href="https://www.linkedin.com/in/victor-daniel-b0a5a4214/" target="_blank" rel="noopener noreferrer" aria-label="Victor Daniel no LinkedIn (abre em nova guia)">
+                <img src="img/linkedin.png" alt="" width="40" height="40" loading="lazy">
+              </a>
+            </li>
+          </ul>
         </div>
 
-    </div>
-
-</div>
-
-<body class="bg-[#dae1e5] font-[Nunito]">
-
-    <header class="mb-[90px] lg:mb-[150px]">
-
-        <!--nav bar begin-->
-        <nav class="mt-[25px] mx-auto w-[92%] h-auto text-[#242424]">
-
-          <!--inline nav-->
-          <div class="flex justify-end justify-between items-center">
-            <!--my logo-->
-            <a href="/"><img class="w-[110px] lg:w-[135px]" src="img/logo.png" alt="logo"></a>
-
-            <!--mobile menu-->
-            <button onclick="menu(this)" name="open" class="lg:hidden">
-              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="black" class="bi bi-list" viewBox="0 0 16 16">
-                <path id="svg-mobile" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
-              </svg>
-            </button>
-
-            <!--desktop (or greater width) links-->
-            <div class="hidden lg:flex items-center">
-              <a href="https://drive.google.com/file/d/1UP5WPYKOxPEYs9XG2PMgCZe62dVl58Wn/view?usp=sharing" target="_blank" class="p-[14px]">Visualize meu currículo</a>
-              <a href="mailto:victordn.araujo@gmail.com" class="border-4 border-[#006699] rounded-full p-[10px]">Fale comigo</a>
-            </div>
-
+        <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+          <div class="hero__photo-frame">
+            <img class="hero__photo" src="img/new-profile-photo.png" alt="Foto de Victor Daniel Araújo Silva sorrindo" width="483" height="483" fetchpriority="high">
           </div>
+        </div>
+      </div>
+    </section>
 
-          <!---mobile links-->
-          <div id='mobile-links' class="text-center mt-12 hidden lg:hidden">
-            <div class="grid gap-[10px] place-items-center">
-              <a href="mailto:victordn.araujo@gmail.com" class="border-4 border-[#006699] rounded-full w-fit p-3">Fale comigo</a>
-              <a href="https://drive.google.com/file/d/1UP5WPYKOxPEYs9XG2PMgCZe62dVl58Wn/view?usp=sharing" target="_blank" class="w-fit p-[17px]">Visualize meu currículo</a>
-            </div>
+    <!-- ============ Sobre + stack (Bento) ============ -->
+    <section id="sobre" class="section container-x" aria-labelledby="titulo-sobre">
+      <div class="section__head">
+        <h2 id="titulo-sobre" class="section__title"><span class="section-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>Sobre mim e minha stack</span></h2>
+        <p class="section__lead">Prazer! Um panorama rápido de quem eu sou, onde concentro meu trabalho e o que já domino.</p>
+      </div>
+
+      <div class="bento">
+        <!-- Sobre -->
+        <article class="card bento__cell bento__wide flex flex-col gap-6 sm:flex-row sm:items-center">
+          <span class="avatar-wrap mx-auto sm:mx-0" data-avatar><img class="avatar-art" src="img/avatar.png" alt="Ilustração de Victor Daniel" width="528" height="560" loading="lazy"></span>
+          <div>
+            <h3 class="card__title">Prazer, eu sou o Victor 👋</h3>
+            <p class="mt-3 text-inksoft">
+              Sou desenvolvedor especializado em back-end, com 3 anos de experiência no mercado de
+              trabalho e amo o que faço. Tenho muita confiança no meu trabalho e estou sempre disposto
+              a aprender mais.
+            </p>
+            <ul class="mt-5 flex flex-wrap gap-2" aria-label="Especialidades">
+              <li class="chip chip--accent">Back-end</li>
+              <li class="chip">APIs e integrações</li>
+              <li class="chip">Bancos de dados</li>
+              <li class="chip">Cloud</li>
+            </ul>
           </div>
-          
-        </nav>
+        </article>
 
-    </header>
+        <!-- Stack principal -->
+        <article class="card bento__cell bento__wide">
+          <h3 class="card__title">Minha stack <span class="gradient-text">principal</span></h3>
+          <p class="mt-2 text-inksoft">É com elas que construo o coração das aplicações que entrego.</p>
+          <ul class="mt-5 grid grid-cols-2 gap-3" aria-label="Stack principal">
+            <li class="tech-tile tech-tile--lg">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="" width="64" height="64" loading="lazy">
+              JavaScript
+            </li>
+            <li class="tech-tile tech-tile--lg">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" width="64" height="64" loading="lazy">
+              TypeScript
+            </li>
+            <li class="tech-tile tech-tile--lg">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="" width="64" height="64" loading="lazy">
+              Java
+            </li>
+            <li class="tech-tile tech-tile--lg">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="" width="64" height="64" loading="lazy">
+              PHP
+            </li>
+          </ul>
+        </article>
 
-    <!--content of the site-->
-    <main>
-          
-          <!--hello-->
-          <h1 class="text-[#80ce08] text-[32px] text-center mb-[144px] lg:mb-[250px] lg:text-[50px]">Olá visitante!</h1>
-      
-          <!--wallpaper-->
-          <div class="mx-auto mb-[40px] w-[95%] bg-white rounded-3xl pb-6 shadow-lg shadow-slate-200 text-[#242424]">
-      
-            <!--presentation-->
-            <div class="px-6">
-      
-              <!--avatar-->
-              <div class="flex justify-center h-[180px] lg:h-[200px] lg:mb-[100px] relative">
-                  <img class="object-cover w-[232px] h-[258px] -translate-y-[120px] lg:w-[380px] lg:h-[400px] lg:-translate-y-[190px]" src="img/avatar.png" alt="me?">
-              </div>
-      
-              <!--preseting-->
+        <!-- Domínio -->
+        <article class="card bento__cell bento__full">
+          <h3 class="card__title">Domínio em linguagens, ferramentas e frameworks</h3>
+          <ul class="tech-grid mt-6" aria-label="Tecnologias com domínio">
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" width="48" height="48" loading="lazy">Python</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original-wordmark.svg" alt="" width="48" height="48" loading="lazy">Node.js</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" alt="" width="48" height="48" loading="lazy">Express.js</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/denojs/denojs-original.svg" alt="" width="48" height="48" loading="lazy">Deno</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="" width="48" height="48" loading="lazy">Laravel</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/symfony/symfony-original.svg" alt="" width="48" height="48" loading="lazy">Symfony</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" width="48" height="48" loading="lazy">React</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg" alt="" width="48" height="48" loading="lazy">Vue.js</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jquery/jquery-original.svg" alt="" width="48" height="48" loading="lazy">jQuery</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" width="48" height="48" loading="lazy">Tailwind CSS</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg" alt="" width="48" height="48" loading="lazy">Bootstrap</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg" alt="" width="48" height="48" loading="lazy">Spring Boot</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" width="48" height="48" loading="lazy">MySQL</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-plain.svg" alt="" width="48" height="48" loading="lazy">PostgreSQL</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original-wordmark.svg" alt="" width="48" height="48" loading="lazy">MongoDB</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-plain-wordmark.svg" alt="" width="48" height="48" loading="lazy">Docker</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-plain.svg" alt="" width="48" height="48" loading="lazy">Linux</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" width="48" height="48" loading="lazy">Git</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg" alt="" width="48" height="48" loading="lazy">Firebase</li>
+            <li class="tech-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original.svg" alt="" width="48" height="48" loading="lazy">AWS</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Experiência ============ -->
+    <section id="experiencia" class="section container-x" aria-labelledby="titulo-experiencia">
+      <div class="section__head">
+        <h2 id="titulo-experiencia" class="section__title"><span class="section-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><span>Minhas experiências</span></h2>
+        <p class="section__lead">Essas são as experiências profissionais da minha trajetória até aqui.</p>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+
+        <!-- Hermanos -->
+        <article class="card job-card flex flex-col">
+          <img class="job-logo" src="img/logo-hermanos-assinatura2-min.webp" alt="Logo da Hermanos" width="180" height="65" loading="lazy">
+          <h3 class="card__title mt-4">Hermanos</h3>
+          <p class="font-bold italic text-brandstrong">Desenvolvedor back-end</p>
+          <p class="mt-1 text-sm font-semibold text-inksoft">
+            <time datetime="2024-10">Outubro de 2024</time> - <time datetime="2026-04">Dezembro de 2026</time>
+          </p>
+          <ul class="job-list mt-4">
+            <li>Destravei a integração do novo gateway de pagamento, que estava bloqueada, e viabilizei a entrega da nova arquitetura em produção.</li>
+            <li>Redução de 40% a 60% no tempo de processamento do checkout, com menos falhas nas transações.</li>
+            <li>Checkout processando cerca de R$ 60 mil por mês em assinaturas, com experiência de pagamento mais estável e maior satisfação dos clientes.</li>
+            <li>Desenvolvi um cron job diário (00h) que identifica assinaturas existentes no Safrapay mas ausentes no banco de dados e as registra automaticamente, garantindo a consistência das informações de cobrança, evitando 100% das divergências financeiras e eliminando a conferência manual.</li>
+          </ul>
+          <ul class="mt-5 flex flex-wrap gap-2 pt-1" aria-label="Tecnologias usadas na Hermanos">
+            <li class="chip"><img class="h-4 w-4" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="" width="16" height="16" loading="lazy">PHP</li>
+            <li class="chip"><img class="h-4 w-4" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-plain.svg" alt="" width="16" height="16" loading="lazy">JavaScript</li>
+            <li class="chip"><img class="h-4 w-4" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original-wordmark.svg" alt="" width="16" height="16" loading="lazy">Node.js</li>
+            <li class="chip"><img class="h-4 w-4" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-plain-wordmark.svg" alt="" width="16" height="16" loading="lazy">Docker</li>
+            <li class="chip"><img class="h-4 w-4" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original-wordmark.svg" alt="" width="16" height="16" loading="lazy">MongoDB</li>
+            <li class="chip"><img class="h-4 w-4" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" width="16" height="16" loading="lazy">MySQL</li>
+            <li class="chip"><img class="h-4 w-4" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" width="16" height="16" loading="lazy">Git</li>
+          </ul>
+        </article>
+
+        <!-- Flipnet -->
+        <article class="card job-card flex flex-col">
+          <img class="job-logo" src="img/flipnet_logo.png" alt="Logo da Flipnet" width="180" height="65" loading="lazy">
+          <h3 class="card__title mt-4">Flipnet</h3>
+          <p class="font-bold italic text-brandstrong">Suporte de Sistemas</p>
+          <p class="mt-1 text-sm font-semibold text-inksoft">
+            <time datetime="2024-09">Setembro de 2024</time> - <time datetime="2025-04">Abril de 2025</time>
+          </p>
+          <ul class="job-list mt-4">
+            <li>Desenvolvi um script em JavaScript que automatizou o alinhamento de usuários, reduzindo em 50% o tempo da operação e dando mais autonomia ao time de suporte.</li>
+            <li>Criei um &ldquo;front door&rdquo; visual de atendimento com respostas rápidas para as dúvidas mais comuns dos clientes, que agilizou o suporte e foi adotado como padrão pelo time.</li>
+            <li>Funcionalidade de troca automática de perfil (PF para PJ), que antes era feita manualmente via SQL em produção e chegava a levar cerca de 1 hora quando havia acúmulo de clientes.</li>
+            <li>Criei um workflow na plataforma, e o processo passou a ser instantâneo e orgânico, eliminando uma tarefa repetitiva e liberando tempo do time.</li>
+          </ul>
+          <ul class="mt-5 flex flex-wrap gap-2 pt-1" aria-label="Tecnologias usadas na Flipnet">
+            <li class="chip"><img class="h-4 w-4" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="" width="16" height="16" loading="lazy">PHP</li>
+            <li class="chip"><img class="h-4 w-4" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-plain.svg" alt="" width="16" height="16" loading="lazy">JavaScript</li>
+            <li class="chip"><img class="h-4 w-4" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" width="16" height="16" loading="lazy">Git</li>
+            <li class="chip"><img class="h-4 w-4" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-plain-wordmark.svg" alt="" width="16" height="16" loading="lazy">Docker</li>
+            <li class="chip"><img class="h-4 w-4" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-plain.svg" alt="" width="16" height="16" loading="lazy">Linux</li>
+            <li class="chip"><img class="h-4 w-4" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" width="16" height="16" loading="lazy">MySQL</li>
+          </ul>
+        </article>
+
+        <!-- ASO -->
+        <article class="card job-card flex flex-col">
+          <img class="job-logo" src="img/aso-logo.png" alt="Logo da ASO" width="180" height="65" loading="lazy">
+          <h3 class="card__title mt-4">ASO</h3>
+          <p class="font-bold italic text-brandstrong">Desenvolvedor back-end</p>
+          <p class="mt-1 text-sm font-semibold text-inksoft">
+            <time datetime="2023-06">Junho de 2023</time> - <time datetime="2024-04">Abril de 2024</time>
+          </p>
+          <ul class="job-list mt-4">
+            <li>Entrega de soluções que garantiram autonomia ao usuário final.</li>
+            <li>Desenvolvimento de comunicação técnica clara e assertiva, com integração total à equipe.</li>
+            <li>Mais de 1.300 usuários usando a solução.</li>
+            <li>Mais de R$ 200 mil transacionados por mês com a minha solução de salários com PIX.</li>
+          </ul>
+          <ul class="mt-5 flex flex-wrap gap-2 pt-1" aria-label="Tecnologias usadas na ASO">
+            <li class="chip"><img class="h-4 w-4" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="" width="16" height="16" loading="lazy">PHP</li>
+            <li class="chip"><img class="h-4 w-4" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" width="16" height="16" loading="lazy">MySQL</li>
+            <li class="chip"><img class="h-4 w-4" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" width="16" height="16" loading="lazy">Git</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Projetos ============ -->
+    <section id="projetos" class="section container-x" aria-labelledby="titulo-projetos">
+      <div class="section__head">
+        <h2 id="titulo-projetos" class="section__title"><span class="section-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span><span>Alguns projetos</span></h2>
+        <p class="section__lead">Aqui estão alguns dos projetos dos quais já participei.</p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Hermanos Checkout -->
+        <article class="card project-card project-card--featured">
+          <div class="project-media" style="--project-color:#7f1d1d">
+            <a href="https://barbeariahermanos.com.br/checkout?plan=infinite-cuts" target="_blank" rel="noopener noreferrer" aria-label="Checkout de assinaturas da Hermanos (abre em nova guia)"><span class="project-sigil" aria-hidden="true">Her</span></a>
+          </div>
+          <div class="project-body">
+            <h3 class="card__title">Checkout de Assinaturas Hermanos</h3>
+            <a class="project-link" href="https://barbeariahermanos.com.br/checkout?plan=infinite-cuts" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              barbeariahermanos.com.br/checkout?plan=infinite-cuts
+            </a>
+            <p>Checkout de assinaturas para serviços de estética capilar, desenvolvido de ponta a ponta com integração dinâmica ao gateway de pagamentos. O webservice usa arquitetura Factory para trocar de gateway sem dificuldade; o checkout veloz já processa mais de R$ 60 mil por mês em assinaturas e prepara o contrato do cliente automaticamente, salvando-o na base de dados da empresa.</p>
+            <ul class="mt-auto flex flex-wrap gap-2 pt-2" aria-label="Tecnologias utilizadas no checkout Hermanos">
+              <li class="chip">PHP</li><li class="chip">JavaScript</li><li class="chip">Node.js</li><li class="chip">Docker</li><li class="chip">MongoDB</li><li class="chip">MySQL</li><li class="chip">Git</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ASO App -->
+        <article class="card project-card project-card--featured">
+          <div class="project-media" style="--project-color:#f5c518;--project-fg:#1d2b33">
+            <a href="https://asosistemas.com.br/baixe-o-app" target="_blank" rel="noopener noreferrer" aria-label="App da ASO Sistemas (abre em nova guia)"><span class="project-sigil" aria-hidden="true">Aso</span></a>
+          </div>
+          <div class="project-body">
+            <h3 class="card__title">ASO: App de Segurança do Trabalho</h3>
+            <a class="project-link" href="https://asosistemas.com.br/baixe-o-app" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              asosistemas.com.br/baixe-o-app
+            </a>
+            <p>Aplicativo de segurança do trabalho usado por mais de 1.300 trabalhadores, inclusive em operações de grandes marcas no Brasil, como a Renault. Fui responsável por todo o backend, incluindo pontos de trabalho, geolocalização, Pix, folha de pagamentos e banco de dados, com a solução de salários via Pix transacionando mais de R$ 200 mil por mês.</p>
+            <ul class="mt-auto flex flex-wrap gap-2 pt-2" aria-label="Tecnologias utilizadas no app da ASO">
+              <li class="chip">PHP</li><li class="chip">MySQL</li><li class="chip">Git</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- DAOSA -->
+        <article class="card project-card">
+          <div class="project-media" style="--project-color:#6d28d9">
+            <a href="https://github.com/vdanviel/daosa" target="_blank" rel="noopener noreferrer" aria-label="DAOSA no GitHub (abre em nova guia)"><span class="project-sigil" aria-hidden="true">Dao</span></a>
+          </div>
+          <div class="project-body">
+            <h3 class="card__title">DAOSA</h3>
+            <a class="project-link" href="https://github.com/vdanviel/daosa" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              vdanviel/daosa
+            </a>
+            <p>Dynamic AI Onboarding Specialist Agent: plataforma para criar e gerenciar agentes de IA especializados nas regras de cada empresa. Os agentes consultam documentos, páginas públicas e sistemas internos (RAG no Qdrant), usam ferramentas via MCP/APIs com permissões por agente e atendem por painel web, WhatsApp, Telegram e Discord.</p>
+            <ul class="mt-auto flex flex-wrap gap-2 pt-2" aria-label="Tecnologias do DAOSA">
+              <li class="chip">TypeScript</li><li class="chip">Next.js</li><li class="chip">Node.js</li><li class="chip">Express</li><li class="chip">MySQL</li><li class="chip">Qdrant/RAG</li><li class="chip">MCP</li><li class="chip">Docker</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Find Job -->
+        <article class="card project-card">
+          <div class="project-media" style="--project-color:#0b76bd">
+            <a href="https://github.com/vdanviel/find-job-vdanviel" target="_blank" rel="noopener noreferrer" aria-label="Find Job no GitHub (abre em nova guia)"><span class="project-sigil" aria-hidden="true">Job</span></a>
+          </div>
+          <div class="project-body">
+            <h3 class="card__title">Find Job</h3>
+            <a class="project-link" href="https://github.com/vdanviel/find-job-vdanviel" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              vdanviel/find-job-vdanviel
+            </a>
+            <p>Agente white-label de busca e candidatura a vagas: lê o currículo (Markdown/PDF), extrai o perfil com LLM, raspa 30 fontes brasileiras e internacionais, pontua o match, gera a carta de apresentação no idioma da vaga e envia por SMTP após aprovação no Telegram, via fila AWS SQS com DLQ.</p>
+            <ul class="mt-auto flex flex-wrap gap-2 pt-2" aria-label="Tecnologias do Find Job">
+              <li class="chip">Deno</li><li class="chip">TypeScript</li><li class="chip">Telegram</li><li class="chip">AWS SQS</li><li class="chip">SQLite</li><li class="chip">LLM</li><li class="chip">Docker</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Core Node.js API SQL -->
+        <article class="card project-card">
+          <div class="project-media" style="--project-color:#4a7c14">
+            <a href="https://github.com/vdanviel/core-nodejs-api-sql" target="_blank" rel="noopener noreferrer" aria-label="Core Node.js API SQL no GitHub (abre em nova guia)"><span class="project-sigil" aria-hidden="true">Cor</span></a>
+          </div>
+          <div class="project-body">
+            <h3 class="card__title">Core Node.js API SQL</h3>
+            <a class="project-link" href="https://github.com/vdanviel/core-nodejs-api-sql" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              vdanviel/core-nodejs-api-sql
+            </a>
+            <p>Base para APIs RESTful em Node.js organizada em módulos Model/Controller/Router, com Sequelize e MySQL, autenticação JWT por escopos e envio de e-mails. Inclui a CLI corenode, que gera módulos e helpers automaticamente para acelerar novos endpoints.</p>
+            <ul class="mt-auto flex flex-wrap gap-2 pt-2" aria-label="Tecnologias do Core Node.js API SQL">
+              <li class="chip">Node.js</li><li class="chip">Express 5</li><li class="chip">Sequelize</li><li class="chip">MySQL</li><li class="chip">JWT</li><li class="chip">CLI</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Laravel Solid -->
+        <article class="card project-card">
+          <div class="project-media" style="--project-color:#fdf3f1;--project-fg:#c21807">
+            <a href="https://github.com/vdanviel/laravel-solid" target="_blank" rel="noopener noreferrer" aria-label="Laravel Solid no GitHub (abre em nova guia)"><span class="project-sigil" aria-hidden="true"><img class="h-20 w-20 object-contain" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="" width="80" height="80" loading="lazy"></span></a>
+          </div>
+          <div class="project-body">
+            <h3 class="card__title">Laravel Solid API de e-commerce</h3>
+            <a class="project-link" href="https://github.com/vdanviel/laravel-solid" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              vdanviel/laravel-solid
+            </a>
+            <p>API Laravel com Google Auth e Stripe (JWT, webhooks, e-mail, TDD e testes e2e) para e-commerce: carrinho e compra com pagamentos via Stripe, princípios SOLID, PostgreSQL e documentação com Scribe.</p>
+            <ul class="mt-auto flex flex-wrap gap-2 pt-2" aria-label="Tecnologias do Laravel Solid">
+              <li class="chip">Laravel</li><li class="chip">Stripe</li><li class="chip">PostgreSQL</li><li class="chip">SOLID</li><li class="chip">TDD</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Metablog -->
+        <article class="card project-card">
+          <div class="project-media" style="--project-color:#eaf2fe;--project-fg:#1464c8">
+            <a href="https://github.com/vdanviel/metablog" target="_blank" rel="noopener noreferrer" aria-label="Metablog no GitHub (abre em nova guia)"><span class="project-sigil" aria-hidden="true">Mb</span></a>
+          </div>
+          <div class="project-body">
+            <h3 class="card__title">Metablog</h3>
+            <a class="project-link" href="https://github.com/vdanviel/metablog" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              vdanviel/metablog
+            </a>
+            <p>Rede social MERN para postar conteúdos com mídias, seguir usuários e personalizar perfis. Monorepositório (servidor + cliente) dockerizado: sobe com <code>docker-compose</code>.</p>
+            <ul class="mt-auto flex flex-wrap gap-2 pt-2" aria-label="Tecnologias do Metablog">
+              <li class="chip">MERN</li><li class="chip">MongoDB</li><li class="chip">Docker</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Serene -->
+        <article class="card project-card">
+          <div class="project-media" style="--project-color:#ffe9f1;--project-fg:#c2185b">
+            <a href="https://github.com/vdanviel/serene-app" target="_blank" rel="noopener noreferrer" aria-label="Serene no GitHub (abre em nova guia)"><span class="project-sigil" aria-hidden="true">Se</span></a>
+          </div>
+          <div class="project-body">
+            <h3 class="card__title">Serene</h3>
+            <a class="project-link" href="https://github.com/vdanviel/serene-app" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              vdanviel/serene-app
+            </a>
+            <p>App psicológico em React Native + servidor Symfony para explorar IA: 5 perguntas aleatórias sobre ansiedade e diagnóstico preliminar ao final. Modelos via Hugging Face.</p>
+            <ul class="mt-auto flex flex-wrap gap-2 pt-2" aria-label="Tecnologias do Serene">
+              <li class="chip">React Native</li><li class="chip">Symfony</li><li class="chip">IA</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- ImagineNote -->
+        <article class="card project-card project-card--featured">
+          <div class="project-media" style="--project-color:#fff8d6;--project-fg:#7a6400">
+            <a href="https://github.com/vdanviel/imaginenote" target="_blank" rel="noopener noreferrer" aria-label="ImagineNote no GitHub (abre em nova guia)"><span class="project-sigil" aria-hidden="true">Im</span></a>
+          </div>
+          <div class="project-body">
+            <h3 class="card__title">ImagineNote</h3>
+            <a class="project-link" href="https://github.com/vdanviel/imaginenote" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              vdanviel/imaginenote
+            </a>
+            <p>SPA em Vue.js que consome a API própria em Laravel (ImagineNote API): notas com todo tipo de mídia, salva no Firebase Storage.</p>
+            <ul class="mt-auto flex flex-wrap gap-2 pt-2" aria-label="Tecnologias do ImagineNote">
+              <li class="chip">Vue.js</li><li class="chip">Laravel</li><li class="chip">Firebase</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- PHP Pure -->
+        <article class="card project-card project-card--featured">
+          <div class="project-media" style="--project-color:#5b699e">
+            <a href="https://github.com/vdanviel/FATEC/tree/dw-2-crud-rest-v2" target="_blank" rel="noopener noreferrer" aria-label="PHP Pure no GitHub (abre em nova guia)"><span class="project-sigil" aria-hidden="true">Pur</span></a>
+          </div>
+          <div class="project-body">
+            <h3 class="card__title">PHP Pure API CRUD</h3>
+            <a class="project-link" href="https://github.com/vdanviel/FATEC/tree/dw-2-crud-rest-v2" target="_blank" rel="noopener noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+              vdanviel/FATEC (dw-2-crud-rest-v2)
+            </a>
+            <p>API CRUD em PHP para produtos e usuários, com arquitetura PSR-4 via Composer. O front-end consumidor está <a href="https://github.com/vdanviel/FATEC/tree/dw-2-prova-web-front" target="_blank" rel="noopener noreferrer">aqui</a>. Projeto da FATEC, onde estudo.</p>
+            <ul class="mt-auto flex flex-wrap gap-2 pt-2" aria-label="Tecnologias do PHP Pure">
+              <li class="chip">PHP</li><li class="chip">PSR-4</li><li class="chip">Composer</li><li class="chip">API REST</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Formação + além do código ============ -->
+    <section id="formacao" class="section container-x" aria-labelledby="titulo-formacao">
+      <div class="section__head">
+        <h2 id="titulo-formacao" class="section__title"><span class="section-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span>Formação e além do código</span></h2>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-2">
+        <article class="card bento__cell">
+          <h3 class="card__title">Formação Acadêmica</h3>
+          <dl class="mt-6 grid gap-6">
+            <div class="flex items-center gap-5">
+              <span class="info-icon" aria-hidden="true">
+                <svg class="h-9 w-9" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 14l9-5-9-5-9 5 9 5z"></path><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path></svg>
+              </span>
               <div>
-                <p class="text-[#006699] text-[30px] lg:text-[52px] text-center">Desenvolvedor de software <bla class="gradient-font">fullstack</bla></p>
-      
-                <p class="text-center px-10 lg:text-[30px] mb-5">
-                  Eu sou o <bla class="gradient-font">Victor Daniel Araújo Silva</bla>, um Desenvolvedor de Software. Eu amo oque faço.
-                </p>
-      
-                <!--social links-->
-                <div class="inline-flex justify-center w-full">
-                  <a target="_blank" href="https://wa.me/+5511997817780"><img class="mx-[5px] w-[40px] lg:mx-[10px] lg:w-[55px]" src="img/whatsapp.png" alt="whatsapp"></a>
-                  <a target="_blank" href="https://github.com/vdanviel"><img class="mx-[5px] w-[40px] lg:mx-[10px] lg:w-[55px]" src="img/github.png" alt="github"></a>
-                  <a target="_blank" href="https://www.linkedin.com/in/victor-daniel-b0a5a4214/"><img class="mx-[5px] w-[40px] lg:mx-[10px] lg:w-[55px]" src="img/linkedin.png" alt="linkedin"></a>
-                  <a target="_blank" href="https://www.instagram.com/danv.dev"><img class="mx-[5px] w-[40px] lg:mx-[10px] lg:w-[55px]" src="img/instagram.png" alt="instagram"></a>
-                </div>
-              </div>
-      
-            </div>
-      
-            <!--about me-->
-            <div class="px-6 mb-[40px]">
-      
-              <div style="text-align: -webkit-center;" class="lg:flex lg:w-[92%] lg:mx-auto">
-                <!--my photo-->
-                <img class="w-[200px] place-self-center mb-6 lg:mb-0 lg:w-[350px] rounded-lg" src="img/new-profile-photo.png" alt="victor">
-                
-                <!--about me-->
-                <div class="lg:place-self-center lg:w-[100%] lg:ml-6">
-                  <p class="mx-5 lg:mx-0 text-[13px] lg:text-[22px] lg:mx-[50px]">
-                    Prazer! Eu sou um desenvolvedor especializado em back-end com 2 anos de experiência no mercado de trabalho,e amo oque faço. Eu tenho muita confiança no meu trabalho e sempre estou disposto a aprender mais. &#127756;
-                  </p>
-                </div>
-                
-              </div>
-      
-            </div>
-            
-            <!--stacks-->
-            <div class="px-6 mb-[40px] flex flex-col justify-center items-center">
-
-              <h1 class="text-[#006699] text-[25px] text-center lg:text-[40px] font-semibold">
-                Minha stack <span class="gradient-font">principal</span>
-              </h1>
-
-              <div class="w-[90%] lg:w-auto flex flex-col items-center">
-
-                <div class="flex flex-wrap justify-center gap-4 mt-5 lg:mt-2">
-                  <div class="tech-icon">
-                    <img class="w-[100px] lg:w-[120px] p-2 rounded-lg shadow" alt="php" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg">
-                  </div>
-                  <div class="tech-icon">
-                    <img class="w-[100px] lg:w-[120px] p-2 rounded-lg shadow" alt="nodejs" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original-wordmark.svg">
-                  </div>
-                </div>
-
-                <h2 class="text-[#006699] text-[25px] text-center lg:text-[20px] font-semibold mt-10 mb-5">
-                  Domínio nas linguagens <span class="gradient-font">/ ferramentas / frameworks</span> 
-                </h2>
-
-                <div class="flex flex-wrap justify-center gap-3 max-w-[100%] lg:max-w-[600px]">
-
-                  <div class="tech-icon">
-                    <img class="w-[75px] lg:w-[85px] p-2 rounded-lg shadow" alt="javascript" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-plain.svg">
-                  </div>
-
-                  <div class="tech-icon">
-                    <img class="w-[75px] lg:w-[85px] p-2 rounded-lg shadow" alt="python" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg">
-                  </div>
-                  
-                  <div class="tech-icon">
-                    <img class="w-[75px] lg:w-[85px] p-2 rounded-lg shadow" alt="java" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg">
-                  </div>
-
-                  <div class="tech-icon">
-                    <img class="w-[75px] lg:w-[85px] p-2 rounded-lg shadow" alt="laravel" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg">
-                  </div>
-
-                  <div class="tech-icon">
-                    <img class="w-[75px] lg:w-[85px] p-2 rounded-lg shadow" alt="react" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg">
-                  </div>
-
-                  <div class="tech-icon">
-                    <img class="w-[75px] lg:w-[85px] p-2 rounded-lg shadow" alt="jquery" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jquery/jquery-original.svg">
-                  </div>
-
-                  <div class="tech-icon">
-                    <img class="w-[75px] lg:w-[85px] p-2 rounded-lg shadow" alt="tailwind" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg">
-                  </div>
-
-                  <div class="tech-icon">
-                    <img class="w-[75px] lg:w-[85px] p-2 rounded-lg shadow" alt="spring" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg">
-                  </div>
-
-                  <div class="tech-icon">
-                    <img class="w-[75px] lg:w-[85px] p-2 rounded-lg shadow" alt="mongodb" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original-wordmark.svg">
-                  </div>
-
-                  <div class="tech-icon">
-                    <img class="w-[75px] lg:w-[85px] p-2 rounded-lg shadow" alt="mysql" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg">
-                  </div>
-
-                  <div class="tech-icon">
-                    <img class="w-[75px] lg:w-[85px] p-2 rounded-lg shadow" alt="postgreSQL" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-plain.svg">
-                  </div>
-
-                  <div class="tech-icon">
-                    <img class="w-[75px] lg:w-[85px] p-2 rounded-lg shadow" alt="docker" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-plain-wordmark.svg">
-                  </div>
-
-                  <div class="tech-icon">
-                    <img class="w-[75px] lg:w-[85px] p-2 rounded-lg shadow" alt="linux" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-plain.svg">
-                  </div>
-
-                  <div class="tech-icon">
-                    <img class="w-[75px] lg:w-[85px] p-2 rounded-lg shadow" alt="git" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg">
-                  </div>
-
-                </div>
-
+                <dt class="text-sm font-bold uppercase tracking-wide text-inksoft">Faculdade</dt>
+                <dd class="text-lg font-extrabold">FATEC - Faculdade de Tecnologia de São Paulo</dd>
               </div>
             </div>
-
-            <!-- my carrer -->
-            <div class="flex flex-wrap flex-col justify-center gap-3">
-
-              <!--title-->
-              <div class="flex items-center justify-center px-6">
-                <h1 class="text-[#006699] text-[25px] text-center lg:text-[40px] mr-5">Minhas experiências...</h1>
-                <img class="w-[78px]" src="img/suitcase.png" width="90" alt="projects">
+            <div class="flex items-center gap-5">
+              <span class="info-icon" aria-hidden="true">
+                <svg class="h-9 w-9" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+              </span>
+              <div>
+                <dt class="text-sm font-bold uppercase tracking-wide text-inksoft">Curso</dt>
+                <dd class="text-lg font-extrabold">Desenvolvimento de Software Multiplataforma</dd>
               </div>
-
-              <!--explanation-->
-              <p class="text-center lg:mb-5 lg:px-12 lg:text-[20px] px-6">Essas são as experiências profissionais em minha trajetória.</p>
-
-              <div class="flex flex-wrap justify-center gap-3">
-
-                <!-- hermanos -->
-                <div class="flex justify-center items-center flex-col p-5">
-
-                  <img class="w-[100px] lg:w-[180px]" src="img/logo-hermanos-assinatura2-min.webp" alt="hermanos-logo">
-
-                  <div class="flex flex-col items-center justify-center mt-2">
-                    <span class="text-sm lg:text-lg font-semibold italic">Desenvolvedor back-end</span>
-                    <span class="text-sm lg:text-lg font-semibold flex flex-row gap-2">
-                      <p>Início: Outubro/2024</p>
-                      <p>Fim: Abril/2026</p>
-                    </span>
-                  </div>
-                  
-                  <ul class="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 mt-4 text-xs text-center lg:text-sm font-semibold list-disc list-inside lg:max-w-[830px]">
-                    <li class="rounded-full">
-                      Modelagem e implementação de banco de dados relacionais
-                    </li>
-                    <li class="rounded-full">
-                      Correção de bugs, solução de problemas voltado aos clientes
-                    </li>
-                    <li class="rounded-full">
-                      Reuniões de alinhamento com stakeholders
-                    </li>
-                    <li class="rounded-full">
-                      Integração com o gateway de pagamento Celcash, Vindi e Safrapay
-                    </li>
-                  </ul>
-
-                  <div class="flex flex-wrap justify-center items-center">
-                    <img class="w-[40px] lg:w-[55px] p-2" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="php">
-                    <img class="w-[40px] lg:w-[55px] p-2" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-plain.svg" alt="js">
-                    <img class="w-[40px] lg:w-[55px] p-2" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="git">
-                    <img class="w-[40px] lg:w-[55px] p-2" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original-wordmark.svg" alt="node.js">
-                    <img class="w-[40px] lg:w-[55px] p-2" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-plain-wordmark.svg" alt="docker">
-                    <img class="w-[40px] lg:w-[55px] p-2" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-plain.svg" alt="linux">
-                    <img class="w-[40px] lg:w-[55px] p-2" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="mysql">
-                  </div>
-
-                </div>
-
-                <!-- flipnet -->
-                <div class="flex justify-center items-center flex-col p-5">
-
-                  <img class="w-[100px] lg:w-[180px]" src="img/flipnet_logo.png" alt="flipnet-logo">
-
-                  <div class="flex flex-col items-center justify-center mt-2">
-                    <span class="text-sm lg:text-lg font-semibold italic">Suporte de Sistemas</span>
-                    <span class="text-sm lg:text-lg font-semibold flex flex-row gap-2">
-                      <p>Início: Setembro/2024</p>
-                      <p>Fim: Abril/2025</p>
-                    </span>
-                  </div>
-                  
-                  <ul class="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 mt-4 text-xs text-center lg:text-sm font-semibold list-disc list-inside lg:max-w-[830px]">
-                    <li class="rounded-full">
-                      Correção de bugs
-                    </li>
-                    <li class="rounded-full">
-                      Atendimentos de chamados para parceiros e clientes
-                    </li>
-                    <li class="rounded-full">
-                      Reuniões Daily Scrum
-                    </li>
-                    <li class="rounded-full">
-                      Operações DQL, DML, DDL no banco de dados
-                    </li>
-                  </ul>
-
-                  <div class="flex flex-wrap justify-center items-center">
-                    <img class="w-[40px] lg:w-[55px] p-2" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="php">
-                    <img class="w-[40px] lg:w-[55px] p-2" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-plain.svg" alt="js">
-                    <img class="w-[40px] lg:w-[55px] p-2" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="git">
-                    <img class="w-[40px] lg:w-[55px] p-2" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-plain-wordmark.svg" alt="docker">
-                    <img class="w-[40px] lg:w-[55px] p-2" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-plain.svg" alt="linux">
-                    <img class="w-[40px] lg:w-[55px] p-2" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="mysql">
-                  </div>
-
-                </div>
-
-                <!-- asobr -->
-                <div class="flex justify-center items-center flex-col p-5">
-
-                  <img class="w-[100px] lg:w-[180px]" src="img/aso-logo.png" alt="aso-logo">
-                  
-                  <div class="flex flex-col items-center justify-center mt-2">
-                    <span class="text-sm lg:text-lg font-semibold italic">Desenvolvedor back-end</span>
-                    <span class="text-sm lg:text-lg font-semibold flex flex-row gap-2">
-                      <p>Início: Junho/2023</p>
-                      <p>Fim: Abril/2024</p>
-                    </span>
-                  </div>
-
-                  <ul class="flex flex-wrap justify-center items-center gap-x-4 gap-y-2 mt-4 text-xs text-center lg:text-sm font-semibold list-disc list-inside lg:max-w-[830px]">
-                    <li class="rounded-full">
-                      Desenvolvimento de API e versionamento
-                    </li>
-                    <li class="rounded-full">
-                      Reuniões de alinhamento com stakeholders
-                    </li>
-                    <li class="rounded-full">
-                      Integração com o gateway de pagamento ASAAS
-                    </li>
-                  </ul>
-
-                  <div class="flex flex-wrap justify-center items-center">
-                    <img class="w-[40px] lg:w-[55px] p-2" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="php">
-                    <img class="w-[40px] lg:w-[55px] p-2" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-plain.svg" alt="js">
-                    <img class="w-[40px] lg:w-[55px] p-2" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="git">
-                    <img class="w-[40px] lg:w-[55px] p-2" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="mysql">
-                  </div>
-
-                </div>
-
-              </div>
-
             </div>
-      
-            <!--my projects-->
-            <div class="mb-14">
-      
-              <!--title-->
-              <div class="flex items-center justify-center mb-3 px-6">
-                <h1 class="text-[#006699] text-[25px] text-center mb-[20px] lg:text-[40px] mr-5">Alguns projetos...</h1>
-                <img src="img/projects.png" width="90" alt="projects">
+            <div class="flex items-center gap-5">
+              <span class="info-icon" aria-hidden="true">
+                <svg class="h-9 w-9" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+              </span>
+              <div>
+                <dt class="text-sm font-bold uppercase tracking-wide text-inksoft">Duração e status</dt>
+                <dd class="text-lg font-extrabold"><time datetime="2023-08">Agosto de 2023</time> - <time datetime="2026-12">Dezembro de 2026</time></dd>
               </div>
-      
-              <!--explanation-->
-              <p class="text-center mb-5 lg:mb-12 lg:px-12 lg:text-[20px] px-6">Aqui estão alguns dos projetos que já participei.</p>
-
-              <!--projects-->
-              <div class="projects w-full">
-
-                <!--smarthouse-->
-                <div class="flex justify-center flex-col w-[65%] md:w-[50%] m-5 h-auto ">
-
-                    <!--image-->
-                    <div class="relative flex items-center justify-center bg-[#216a60] rounded-3xl md:rounded-t-3xl h-[14rem] md:h-[20rem]">
-                            
-                      <button onclick="openMediaModal(['img/projeto-smarthome-website.mp4', 'img/projeto-smarthome-mobile.mp4', 'img/projeto-smarthome-website.jpeg'])" class="absolute bottom-4 left-4 w-12 h-12 flex items-center justify-center bg-[#dae1e5] rounded-full shadow-lg z-10">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-700">
-                              <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
-                          </svg>
-                      </button>
-
-                      <a class="grid items-center justify-items-center" target="_blank" href="https://github.com/orgs/Projeto-Integrador-Sexto-Semestre/repositories">
-                          <h1 class="text-[80px] lg:text-[115px] text-white">Srth</h1>
-                      </a>
-                    </div>
-  
-                  <!--description-->
-                  <div class="hidden md:block bg-[#dae1e5] rounded-3xl mt-2 p-5">
-  
-                    <a class="inline-flex items-center md:text-[16px]" target="_blank" href="https://github.com/orgs/Projeto-Integrador-Sexto-Semestre/repositories">
-                      <svg class="mr-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
-                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-                      </svg>
-                      Projeto-Integrador-Sexto-Semestre/repositories
-                    </a>
-  
-                    <p class="md:text-[16px]">SmartHome é um sistema de automação residencial desenvolvido como Projeto Integrador que permite o monitoramento e o controle inteligente de dispositivos domésticos em tempo real. O ecossistema combina um aplicativo mobile integrado a módulos de hardware e microsserviços, utilizando o protocolo MQTT para garantir uma comunicação de baixa latência e alta eficiência entre os componentes. No desenvolvimento técnica-estrutural, foi utilizado Kotlin no front-end mobile para proporcionar uma experiência de usuário nativa e fluida, JavaScript (JS) na lógica de integração e serviços, e C++ na programação dos microcontroladores que gerenciam os sensores físicos. Toda a automação do build, gerenciamento de dependências e empacotamento da aplicação móvel foi orquestrada através do Gradle (gradlew), resultando em uma arquitetura IoT robusta, escalável e de ponta a ponta.</p>
-                  </div>
-  
-                </div>
-
-                <!--vivatshirt-->
-                <div class="flex justify-center flex-col w-[65%] md:w-[50%] m-5 h-auto ">
-
-                    <!--image-->
-                    <div class="relative flex items-center justify-center bg-[#b78bc8] rounded-3xl md:rounded-t-3xl h-[14rem] md:h-[20rem]">
-                            
-                      <button onclick="openMediaModal(['img/projects/vivatshirt/home.jpeg', 'img/projects/vivatshirt/product.jpeg', 'img/projects/vivatshirt/profile.jpeg', 'img/projects/vivatshirt/signin.jpeg', 'img/projects/vivatshirt/signup.jpeg'])" class="absolute bottom-4 left-4 w-12 h-12 flex items-center justify-center bg-[#dae1e5] rounded-full shadow-lg z-10">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-700">
-                              <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
-                          </svg>
-                      </button>
-
-                      <a class="grid items-center justify-items-center" target="_blank" href="https://github.com/orgs/VivaTShirt/repositories">
-                          <h1 class="text-[80px] lg:text-[115px] text-white">Vts</h1>
-                      </a>
-                    </div>
-  
-                  <!--description-->
-                  <div class="hidden md:block bg-[#dae1e5] rounded-3xl mt-2 p-5">
-  
-                    <a class="inline-flex items-center md:text-[16px]" target="_blank" href="https://github.com/orgs/VivaTShirt/repositories">
-                      <svg class="mr-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
-                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-                      </svg>
-                      VivaTShirt/repositories
-                    </a>
-  
-                    <p class="md:text-[16px]">A VivaTShirt é uma plataforma de e-commerce especializada no setor de vestuário, desenvolvida com uma arquitetura moderna em Node.js no backend e uma interface responsiva em HTML5 e CSS3 (Tailwind). O diferencial estratégico do projeto é sua integração nativa com a API da Shopee, permitindo que o cliente gerencie estoque, pedidos e sincronização de produtos de forma centralizada. Utilizando o banco de dados MySQL para garantir a integridade das transações e o gerenciamento de clientes, a aplicação oferece um fluxo de venda otimizado, unindo a autonomia de uma loja própria com a visibilidade de um dos maiores marketplaces do mercado.</p>
-                  </div>
-  
-                </div>
-
-                <!-- srp -->
-                <div class="flex justify-center flex-col w-[65%] md:w-[50%] m-5 h-auto ">
-
-                    <!--image-->
-                    <div class="relative flex items-center justify-center bg-[#0e9fe6] rounded-3xl md:rounded-t-3xl h-[14rem] md:h-[20rem]">
-                            
-                      <button onclick="openMediaModal(['img/projects/srp/img_srp.png', 'img/projects/srp/srp_passagem.png'])" class="absolute bottom-4 left-4 w-12 h-12 flex items-center justify-center bg-[#dae1e5] rounded-full shadow-lg z-10">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-700">
-                              <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
-                          </svg>
-                      </button>
-
-                      <a class="grid items-center justify-items-center" target="_blank" href="https://github.com/orgs/Projeto-Interdisciplar-SRP/repositories">
-                          <h1 class="text-[80px] lg:text-[115px] text-white">Srp</h1>
-                      </a>
-                    </div>
-  
-                  <!--description-->
-                  <div class="hidden md:block bg-[#dae1e5] rounded-3xl mt-2 p-5">
-  
-                    <a class="inline-flex items-center md:text-[16px]" target="_blank" href="https://github.com/orgs/Projeto-Interdisciplar-SRP/repositories">
-                      <svg class="mr-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
-                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-                      </svg>
-                      Projeto-Interdisciplar-SRP/repositories
-                    </a>
-  
-                    <p class="md:text-[16px]">"Sistema de Reservas para Paróquias", desenvolvimento de um sistema web completo para gestão de viagens paroquiais, incluindo controle de ônibus, reservas de assentos e acompanhamento das viagens. A solução foi projetada com foco em usabilidade e organização operacional.</p>
-                  </div>
-  
-                </div>
-
-                <!-- greenpeace -->
-                <div class="flex justify-center flex-col w-[65%] md:w-[50%] m-5 h-auto ">
-
-                    <!--image-->
-                    <div class="relative flex items-center justify-center bg-[#003415] rounded-3xl md:rounded-t-3xl h-[14rem] md:h-[20rem]">
-                            
-                      <button onclick="openMediaModal(['img/projects/greenpeace/img_greenpeace_ia.webp', 'img/projects/greenpeace/img_greenpeace_site.png'])" class="absolute bottom-4 left-4 w-12 h-12 flex items-center justify-center bg-[#dae1e5] rounded-full shadow-lg z-10">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-700">
-                              <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
-                          </svg>
-                      </button>
-
-                      <a class="grid items-center justify-items-center" target="_blank" href="https://www.figma.com/design/Cg1l8qO0BGEUKXwMJDzrGL/Untitled?node-id=105-360&p=f">
-                          <h1 class="text-[80px] lg:text-[115px] text-white">Grn</h1>
-                      </a>
-                    </div>
-  
-                  <!--description-->
-                  <div class="hidden md:block bg-[#dae1e5] rounded-3xl mt-2 p-5">
-  
-                    <a class="inline-flex items-center md:text-[16px]" target="_blank" href="https://www.figma.com/design/Cg1l8qO0BGEUKXwMJDzrGL/Untitled?node-id=105-360&p=f">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 15 15" fill="none">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M7.00005 2.04999H5.52505C4.71043 2.04999 4.05005 2.71037 4.05005 3.52499C4.05005 4.33961 4.71043 4.99999 5.52505 4.99999H7.00005V2.04999ZM7.00005 1.04999H8.00005H9.47505C10.842 1.04999 11.95 2.15808 11.95 3.52499C11.95 4.33163 11.5642 5.04815 10.9669 5.49999C11.5642 5.95184 11.95 6.66836 11.95 7.475C11.95 8.8419 10.842 9.95 9.47505 9.95C8.92236 9.95 8.41198 9.76884 8.00005 9.46266V9.95L8.00005 11.425C8.00005 12.7919 6.89195 13.9 5.52505 13.9C4.15814 13.9 3.05005 12.7919 3.05005 11.425C3.05005 10.6183 3.43593 9.90184 4.03317 9.44999C3.43593 8.99814 3.05005 8.28163 3.05005 7.475C3.05005 6.66836 3.43594 5.95184 4.03319 5.5C3.43594 5.04815 3.05005 4.33163 3.05005 3.52499C3.05005 2.15808 4.15814 1.04999 5.52505 1.04999H7.00005ZM8.00005 2.04999V4.99999H9.47505C10.2897 4.99999 10.95 4.33961 10.95 3.52499C10.95 2.71037 10.2897 2.04999 9.47505 2.04999H8.00005ZM5.52505 8.94998H7.00005L7.00005 7.4788L7.00005 7.475L7.00005 7.4712V6H5.52505C4.71043 6 4.05005 6.66038 4.05005 7.475C4.05005 8.28767 4.70727 8.94684 5.5192 8.94999L5.52505 8.94998ZM4.05005 11.425C4.05005 10.6123 4.70727 9.95315 5.5192 9.94999L5.52505 9.95H7.00005L7.00005 11.425C7.00005 12.2396 6.33967 12.9 5.52505 12.9C4.71043 12.9 4.05005 12.2396 4.05005 11.425ZM8.00005 7.47206C8.00164 6.65879 8.66141 6 9.47505 6C10.2897 6 10.95 6.66038 10.95 7.475C10.95 8.28962 10.2897 8.95 9.47505 8.95C8.66141 8.95 8.00164 8.29121 8.00005 7.47794V7.47206Z" fill="#000000"/>
-                      </svg>
-                      figma/greenpeace
-                    </a>
-  
-                    <p class="md:text-[16px]">Desenvolvimento do protótipo de um site institucional para uma ONG com foco em sustentabilidade. O projeto tem como objetivo conectar pessoas à causa ambiental, promovendo ações educativas em escolas sobre temas como sustentabilidade, conservação da biodiversidade e proteção dos oceanos, reforçando a educação como agente de transformação social.</p>
-                  </div>
-  
-                </div>
-
-                <!-- tafe -->
-                <div class="flex justify-center flex-col w-[65%] md:w-[50%] m-5 h-auto ">
-
-                    <!--image-->
-                    <div class="relative flex items-center justify-center bg-[#007af8] rounded-3xl md:rounded-t-3xl h-[14rem] md:h-[20rem]">
-                            
-                      <button onclick="openMediaModal(['img/projects/tafe/home.png', 'img/projects/tafe/contruction-accidents.png', 'img/projects/tafe/new-accident.png'])" class="absolute bottom-4 left-4 w-12 h-12 flex items-center justify-center bg-[#dae1e5] rounded-full shadow-lg z-10">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-700">
-                              <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
-                          </svg>
-                      </button>
-
-                      <a class="grid items-center justify-items-center" target="_blank" href="https://snack.expo.dev/@smilofc/tafe_correto?platform=android">
-                          <h1 class="text-[80px] lg:text-[115px] text-white">Tafe</h1>
-                      </a>
-                    </div>
-  
-                  <!--description-->
-                  <div class="hidden md:block bg-[#dae1e5] rounded-3xl mt-2 p-5">
-  
-                    <a class="inline-flex items-center md:text-[16px]" target="_blank" href="https://snack.expo.dev/@smilofc/tafe_correto?platform=android">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 184 184">
-                        <circle fill="#FFF" stroke="#000" cx="159.53" cy="36.28" r="24.07" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-                        <path fill="#000" stroke="#000" d="M180.24,24a35.36,35.36,0,0,1-34.86,29.47c-.95,0-1.88,0-2.81-.12A24.07,24.07,0,0,0,180.24,24Z" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-                        <polygon stroke="#000" fill="#FFF" points="1.5 138.64 1.74 47.21 80.44 92.92 80.44 184.35 1.5 138.64" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-                        <polygon stroke="#000" fill="#FFF" points="1.74 47.21 80.56 1.5 119.9 24.36 80.44 47.21 119.9 70.07 80.44 92.92 1.74 47.21" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-                        <polygon fill="#000" stroke="#000" points="119.9 70.07 119.9 115.78 159.37 92.92 159.61 138.64 80.44 184.35 80.44 92.92 119.9 70.07" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-                        <polygon fill="#000" stroke="#000" points="119.9 24.36 119.9 70.07 80.44 47.21 119.9 24.36" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-                        <polygon stroke="#000" fill="#FFF" points="119.9 70.07 159.37 92.92 119.9 115.78 119.9 70.07" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-                        <line stroke="#000" fill="#FFF" x1="80.43" y1="139.91" x2="1.5" y2="94.2" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-                        <polyline fill="none" stroke="#000" points="119.84 24.36 41.03 70.07 41.03 161.54" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-                        <line stroke="#000" fill="#FFF" x1="119.9" y1="70.07" x2="41.05" y2="24.41" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
-                      </svg>
-                      @smilofc/tafe
-                    </a>
-  
-                    <p class="md:text-[16px]">Aplicativo mobile voltado à segurança do trabalho na construção civil, o TAFE (Terminal de Anotação e Fiscalização de Eventos) veio com o objetivo de registrar e monitorar acidentes. A solução contribui para garantir os direitos dos trabalhadores e aumentar a transparência entre colaboradores e empresas.</p>
-                  </div>
-  
-                </div>
-
-                <!-- bookroom -->
-                <div class="flex justify-center flex-col w-[65%] md:w-[50%] m-5 h-auto ">
-
-                    <!--image-->
-                    <div class="relative flex items-center justify-center bg-[#007af8] rounded-3xl md:rounded-t-3xl h-[14rem] md:h-[20rem]">
-                            
-                      <button onclick="openMediaModal(['img/projects/bookroom/img_bookroon.jpeg'])" class="absolute bottom-4 left-4 w-12 h-12 flex items-center justify-center bg-[#dae1e5] rounded-full shadow-lg z-10">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-700">
-                              <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
-                          </svg>
-                      </button>
-
-                      <a class="grid items-center justify-items-center" href="#">
-                          <h1 class="text-[80px] lg:text-[115px] text-white">Book</h1>
-                      </a>
-                    </div>
-  
-                  <!--description-->
-                  <div class="hidden md:block bg-[#dae1e5] rounded-3xl mt-2 p-5">
-  
-                    <a class="inline-flex items-center md:text-[16px] gap-1" href="#">
-                      <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" height="20px" width="20px" xmlns="http://www.w3.org/2000/svg">
-                        <path fill="none" d="M0 0h24v24H0z"></path>
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8 0-1.85.63-3.55 1.69-4.9L16.9 18.31A7.902 7.902 0 0 1 12 20zm6.31-3.1L7.1 5.69A7.902 7.902 0 0 1 12 4c4.42 0 8 3.58 8 8 0 1.85-.63 3.55-1.69 4.9z"></path>
-                      </svg>
-                      não disponível
-                    </a>
-  
-                    <p class="md:text-[16px]">O Bookroom é um sistema web para reserva de salas acadêmicas, desenvolvido para otimizar o processo de agendamento por professores. A plataforma permite consultar disponibilidade, realizar reservas e receber confirmações de forma rápida e intuitiva.</p>
-                  </div>
-  
-                </div>
-
-                <!--php pure-->
-                <div class="flex justify-center flex-col w-[65%] md:w-[50%] m-5 h-auto ">
-                    <!--image-->
-                    <div class="flex items-center justify-center bg-[#7a86b8] rounded-3xl md:rounded-t-3xl h-[14rem] md:h-[20rem]">
-                      <a class="grid items-center justify-items-center" target="_blank" href="https://github.com/vdanviel/FATEC/tree/dw-2-crud-rest-v2">
-                        <h1 class="text-[80px] lg:text-[115px] text-white">Pur</h1>
-                      </a>
-                    </div>
-  
-                  <!--description-->
-                  <div class="hidden md:block bg-[#dae1e5] rounded-3xl mt-2 p-5">
-  
-                    <a class="inline-flex items-center md:text-[16px]" target="_blank" href="https://github.com/vdanviel/FATEC/tree/dw-2-crud-rest-v2">
-                      <svg class="mr-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
-                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-                      </svg>
-                      vdanviel/php-pure
-                    </a>
-  
-                    <p class="md:text-[16px]">Este é um projeto em PHP de uma API CRUD para gerenciamento de produtos e usuários, desenvolvido utilizando a arquitetura <a class="text-[#006699]" target="_blank" href="https://www.php-fig.org/psr/psr-4/">PSR-4</a> com o <a class="text-[#006699]" target="_blank" href="https://getcomposer.org/">Composer</a>. O frontend que consome essa API pode ser encontrado <a class="text-[#006699]" target="_blank" href="https://github.com/vdanviel/FATEC/tree/dw-2-prova-web-front">aqui</a>. O projeto foi criado como parte de uma atividade avaliativa na FATEC, onde estudo.</p>
-                  </div>
-  
-                </div>
-
-                <!--metablog-->
-                <div class="flex justify-center flex-col w-[65%] md:w-[50%] m-5 h-auto ">
-
-                    <!--image-->
-                    <div class="flex items-center justify-center bg-[#f5f9ff] rounded-3xl md:rounded-t-3xl h-[14rem] md:h-[20rem]">
-                      <a class="grid items-center justify-items-center" target="_blank" href="https://github.com/vdanviel/metablog">
-                        <svg width="100" stroke="#3b82f6" fill="#3b82f6" stroke-width="0" viewBox="0 0 576 512" height="200px" width="200px" xmlns="http://www.w3.org/2000/svg"><path d="M284.046,224.8a34.114,34.114,0,1,0,34.317,34.113A34.217,34.217,0,0,0,284.046,224.8Zm-110.45,0a34.114,34.114,0,1,0,34.317,34.113A34.217,34.217,0,0,0,173.6,224.8Zm220.923,0a34.114,34.114,0,1,0,34.317,34.113A34.215,34.215,0,0,0,394.519,224.8Zm153.807-55.319c-15.535-24.172-37.31-45.57-64.681-63.618-52.886-34.817-122.374-54-195.666-54a405.975,405.975,0,0,0-72.032,6.357,238.524,238.524,0,0,0-49.51-36.588C99.684-11.7,40.859.711,11.135,11.421A14.291,14.291,0,0,0,5.58,34.782C26.542,56.458,61.222,99.3,52.7,138.252c-33.142,33.9-51.112,74.776-51.112,117.337,0,43.372,17.97,84.248,51.112,118.148,8.526,38.956-26.154,81.816-47.116,103.491a14.284,14.284,0,0,0,5.555,23.34c29.724,10.709,88.549,23.147,155.324-10.2a238.679,238.679,0,0,0,49.51-36.589A405.972,405.972,0,0,0,288,460.14c73.313,0,142.8-19.159,195.667-53.975,27.371-18.049,49.145-39.426,64.679-63.619,17.309-26.923,26.07-55.916,26.07-86.125C574.394,225.4,565.634,196.43,548.326,169.485ZM284.987,409.9a345.65,345.65,0,0,1-89.446-11.5l-20.129,19.393a184.366,184.366,0,0,1-37.138,27.585,145.767,145.767,0,0,1-52.522,14.87c.983-1.771,1.881-3.563,2.842-5.356q30.258-55.68,16.325-100.078c-32.992-25.962-52.778-59.2-52.778-95.4,0-83.1,104.254-150.469,232.846-150.469s232.867,67.373,232.867,150.469C517.854,342.525,413.6,409.9,284.987,409.9Z"></path></svg>
-                      </a>
-                    </div>
-  
-                  <!--description-->
-                  <div class="hidden md:block bg-[#dae1e5] rounded-3xl mt-2 p-5">
-  
-                    <a class="inline-flex items-center md:text-[16px]" target="_blank" href="https://github.com/vdanviel/metablog">
-                      <svg class="mr-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
-                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-                      </svg>
-                      vdanviel/metablog
-                    </a>
-
-                    <p class="md:text-[16px]">Um projeto desenvolvido com a stack <a class="text-[#006699]" target="_blank" href="https://www.mongodb.com/resources/languages/mern-stack">MERN</a>, que consiste em uma rede social onde os usuários podem postar conteúdos com mídias, seguir outros usuários e personalizar seus perfis. O projeto adota o conceito de monorepositório, reunindo tanto o lado do servidor quanto o lado do cliente em um único repositório. Além disso, ele está dockerizado, permitindo que o ambiente seja iniciado facilmente com um simples comando docker-compose.</p>
-                    
-                  </div>
-  
-                </div>
-
-                <!--serene-->
-                <div class="flex justify-center flex-col w-[65%] md:w-[50%] m-5 h-auto ">
-
-                  <!--image-->
-                  <div class="flex items-center justify-center bg-[#fff3f7] rounded-3xl md:rounded-t-3xl h-[14rem] md:h-[20rem]">
-                    <a class="grid items-center justify-items-center" target="_blank" href="https://github.com/vdanviel/serene-app">
-                      <svg width="120" stroke="currentColor" fill="#EB3678" stroke-width="0" viewBox="0 0 576 512" height="200px" width="200px" xmlns="http://www.w3.org/2000/svg"><path d="M208 0c-29.9 0-54.7 20.5-61.8 48.2-.8 0-1.4-.2-2.2-.2-35.3 0-64 28.7-64 64 0 4.8.6 9.5 1.7 14C52.5 138 32 166.6 32 200c0 12.6 3.2 24.3 8.3 34.9C16.3 248.7 0 274.3 0 304c0 33.3 20.4 61.9 49.4 73.9-.9 4.6-1.4 9.3-1.4 14.1 0 39.8 32.2 72 72 72 4.1 0 8.1-.5 12-1.2 9.6 28.5 36.2 49.2 68 49.2 39.8 0 72-32.2 72-72V64c0-35.3-28.7-64-64-64zm368 304c0-29.7-16.3-55.3-40.3-69.1 5.2-10.6 8.3-22.3 8.3-34.9 0-33.4-20.5-62-49.7-74 1-4.5 1.7-9.2 1.7-14 0-35.3-28.7-64-64-64-.8 0-1.5.2-2.2.2C422.7 20.5 397.9 0 368 0c-35.3 0-64 28.6-64 64v376c0 39.8 32.2 72 72 72 31.8 0 58.4-20.7 68-49.2 3.9.7 7.9 1.2 12 1.2 39.8 0 72-32.2 72-72 0-4.8-.5-9.5-1.4-14.1 29-12 49.4-40.6 49.4-73.9z"></path></svg>
-                    </a>
-                  </div>
-
-                  <!--description-->
-                  <div class="hidden md:block bg-[#dae1e5] rounded-3xl mt-2 p-5">
-
-                    <a class="inline-flex items-center md:text-[16px]" target="_blank" href="https://github.com/vdanviel/serene-app">
-                      <svg class="mr-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
-                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-                      </svg>
-                      vdanviel/serene-app
-                    </a>
-
-                    <p class="md:text-[16px]">Serene é um aplicativo psicológico desenvolvido com o objetivo de explorar e pesquisar o potencial da IA. Criado em React Native, com um servidor em Symfony, o app gera cinco perguntas aleatórias sobre ansiedade. Após o usuário responder ao questionário, o aplicativo fornece um diagnóstico preliminar indicando, com base nos dados fornecidos, se há sinais de ansiedade. As inteligências artificiais utilizadas no projeto foram extraídas da plataforma <a class="text-[#006699]" target="_blank" href="https://huggingface.co/">Hugging Face</a>.</p>
-                  </div>
-
-                </div>
-
-                <!--laravel-solid-->
-                <div class="flex justify-center flex-col w-[65%] md:w-[50%] m-5 h-auto ">
-
-                  <!--image-->
-                  <div class="flex items-center justify-center bg-[#fbf7f7] rounded-3xl md:rounded-t-3xl h-[14rem] md:h-[20rem]">
-                    <a class="grid items-center justify-items-center" target="_blank" href="https://github.com/vdanviel/laravel-solid">
-                      <img class="w-[100px] lg:w-[120px] m-0 lg:my-5" alt="laravel" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" >
-                    </a>
-                  </div>
-
-                  <!--description-->
-                  <div class="hidden md:block bg-[#dae1e5] rounded-3xl mt-2 p-5">
-
-                    <a class="inline-flex items-center md:text-[16px]" target="_blank" href="https://github.com/vdanviel/laravel-solid">
-                      <svg class="mr-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-github" viewBox="0 0 16 16">
-                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-                      </svg>
-                      vdanviel/laravel-solid
-                    </a>
-
-                    <p class="md:text-[16px]">Esta é uma API Laravel integrada com Google Auth e Stripe (para soluções financeiras da web), projetada como uma API de e-commerce que permite aos usuários adicionar produtos a um carrinho e comprá-los, com todos os processos de pagamento gerenciados pelo Stripe. A API é construída usando princípios SOLID e PostgreSQL como seu banco de dados. O projeto usa JWT para autenticação, webhooks Stripe para processamento de pagamento, envio de e-mail para notificações, TDD para desenvolvimento orientado a testes e inclui testes de ponta a ponta. Além disso, o Scribe é usado para salvar e gerenciar a documentação da API.</p>
-                  </div>
-
-                </div>
-
-                <!--imaginenote-->
-                <div class="flex justify-center flex-col w-[65%] md:w-[50%] m-5 h-auto is-selected" style="position: absolute; left: 0px; transform: translateX(520.91%);">
-
-                  <!--image-->
-                  <div class="flex items-center justify-center bg-[#fffced] rounded-3xl md:rounded-t-3xl h-[14rem] md:h-[20rem]">
-                    <a class="grid items-center justify-items-center" target="_blank" href="https://github.com/vdanviel/imaginenote">
-                      <h1 class="text-[80px] text-[#fde767] lg:text-[115px]">Im</h1>
-                    </a>
-                  </div>
-
-                  <!--description-->
-                  <div class="hidden md:block bg-[#dae1e5] rounded-3xl mt-2 p-5">
-
-                    <a class="inline-flex items-center md:text-[16px]" target="_blank" href="https://github.com/vdanviel/imaginenote">
-                      <svg class="mr-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
-                      </svg>
-                      vdanviel/imaginenote
-                    </a>
-
-                    <p class="md:text-[16px]">Este projeto está na forma de SPA e faz requisições a uma API própia, escrita em Laravel <a class="text-[#006699]" target="_blank" href="https://github.com/vdanviel/imaginenote-api">ImagineNote API</a>. Ele é feito em Vue.js, uma aplicação de notas, onde é possível fazer anotações e guardar todo tipo de mídia nessas anotações. As mídias são salvas no <a class="text-[#006699]" target="_blank" href="https://firebase.google.com/docs/storage">Firebase Storage</a>.</p>
-                  </div>
-
-                </div>
-
-              </div>
-      
             </div>
+          </dl>
+        </article>
 
-            <!-- college -->
-            <div class="px-6 mb-[40px]">
+        <article class="card bento__cell">
+          <h3 class="card__title">Informações adicionais</h3>
+          <ul class="mt-6 grid gap-6">
+            <li class="flex items-center gap-5">
+              <span class="info-icon" aria-hidden="true"><img src="img/speak.png" alt="" width="50" height="50" loading="lazy"></span>
+              <p class="text-lg font-bold">Inglês avançado</p>
+            </li>
+            <li class="flex items-center gap-5">
+              <span class="info-icon" aria-hidden="true"><svg class="h-9 w-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></span>
+              <p class="text-lg font-bold">Cursos de oratória e comunicação</p>
+            </li>
+            <li class="flex items-center gap-5">
+              <span class="info-icon" aria-hidden="true"><img src="img/abilities.png" alt="" width="50" height="50" loading="lazy"></span>
+              <p class="text-lg font-bold">Metodologias ágeis como Scrum e Kanban</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
-              <h1 class="text-[#006699] text-[25px] text-center mb-[20px] lg:text-[40px] font-bold">Formação Acadêmica</h1>
+    <!-- ============ CTA ============ -->
+    <section class="container-x pb-4" aria-labelledby="titulo-contato">
+      <div class="section__head">
+        <h2 id="titulo-contato" class="section__title"><span class="section-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span>Vamos conversar?</span></h2>
+        <p class="section__lead">Se tiver alguma dúvida, mande um e-mail ou veja meu currículo com mais detalhes.</p>
+      </div>
 
-              <div class="bg-[#dae1e5] rounded-3xl p-6 lg:mx-[150px]">
+      <div class="grid gap-6 sm:grid-cols-2">
+        <a class="card cta-card" href="mailto:victordn.araujo@gmail.com">
+          <img src="img/messenger.png" alt="" width="52" height="52" loading="lazy">
+          <span class="text-lg font-extrabold text-brandstrong">Mande um e-mail</span>
+          <span class="text-inksoft">victordn.araujo@gmail.com</span>
+        </a>
+        <a class="card cta-card" href="https://drive.google.com/file/d/1UP5WPYKOxPEYs9XG2PMgCZe62dVl58Wn/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+          <img src="img/resume.png" alt="" width="52" height="52" loading="lazy">
+          <span class="text-lg font-extrabold text-brandstrong">Visualize meu currículo</span>
+          <span class="text-inksoft">Quer mais detalhes? Veja minha trajetória completa.</span>
+        </a>
+      </div>
+    </section>
+  </main>
 
-                <div class="flex flex-col w-full lg:p-5 text-[#006699]">
+  <!-- ============ Footer (wave section divider) ============ -->
+  <footer class="site-footer">
+    <div class="footer-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none" focusable="false" aria-hidden="true"><path d="M0,64 C240,144 480,16 720,80 C960,144 1200,16 1440,64 L1440,160 L0,160 Z" fill="#ffffff"></path></svg>
+    </div>
+    <div class="footer-inner">
+      <div class="container-x pb-10 pt-4 text-center">
+        <p class="font-bold text-inksoft">Victor Daniel © 2026</p>
+      </div>
+    </div>
+  </footer>
 
-                  <div class="flex flex-col lg:inline-flex lg:flex-row flex-nowrap items-center my-[15px]">
-                    <div class="flex justify-center items-center mb-4 lg:mb-0 lg:mr-8 bg-white rounded-full min-w-[80px] min-h-[80px] w-[80px] h-[80px] p-4 shadow-sm">
-                      <svg class="w-[40px] h-[40px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 14l9-5-9-5-9 5 9 5z"></path><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path></svg>
-                    </div>
-                    <div class="text-center lg:text-left">
-                      <p class="text-[14px] uppercase font-bold opacity-70">Faculdade</p>
-                      <p class="text-[20px] lg:text-[24px] font-semibold">Fatec Itaquera</p>
-                    </div>
-                  </div>
+  <!-- ============ Dialog de mídias ============ -->
+  <dialog class="media-dialog" data-media-dialog aria-labelledby="media-dialog-title">
+    <div class="media-dialog__head">
+      <h2 id="media-dialog-title" data-media-dialog-title class="text-lg font-extrabold">Mídias do projeto</h2>
+      <button type="button" class="menu-toggle" data-media-close aria-label="Fechar galeria de mídias">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"/></svg>
+      </button>
+    </div>
+    <div class="media-dialog__grid" data-media-grid></div>
+  </dialog>
 
-                  <div class="flex flex-col lg:inline-flex lg:flex-row flex-nowrap items-center my-[15px]">
-                    <div class="flex justify-center items-center mb-4 lg:mb-0 lg:mr-8 bg-white rounded-full min-w-[80px] min-h-[80px] w-[80px] h-[80px] p-4 shadow-sm">
-                      <svg class="w-[40px] h-[40px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-                    </div>
-                    <div class="text-center lg:text-left">
-                      <p class="text-[14px] uppercase font-bold opacity-70">Curso</p>
-                      <p class="text-[20px] lg:text-[24px] font-semibold">Desenvolvimento de Software Multiplataforma</p>
-                    </div>
-                  </div>
-
-                  <div class="flex flex-col lg:inline-flex lg:flex-row flex-nowrap items-center my-[15px]">
-                    <div class="flex justify-center items-center mb-4 lg:mb-0 lg:mr-8 bg-white rounded-full min-w-[80px] min-h-[80px] w-[80px] h-[80px] p-4 shadow-sm">
-                      <svg class="w-[40px] h-[40px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                    </div>
-                    <div class="text-center lg:text-left">
-                      <p class="text-[14px] uppercase font-bold opacity-70">Duração e Status</p>
-                      <p class="text-[18px] lg:text-[20px]">Agosto de 2023 — Dezembro de 2026 (Previsão)</p>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-
-            </div>
-      
-            <!--addicional info-->
-            <div class="px-6 mb-[40px]">
-      
-              <!--tittle-->
-              <h1 class="text-[#006699] text-[25px] text-center mb-[20px] lg:text-[40px]">Informações Adicionais</h1>
-      
-              <!--infos-->
-              <div class="bg-[#dae1e5] rounded-3xl text-center p-6 lg:mx-[150px]">
-      
-                <div class="flex flex-col w-full md:space-between lg:p-5 text-[#006699]">
-      
-                  <!--english-->
-                  <div class="flex flex-col lg:inline-flex lg:flex-row flex-nowrap items-center my-[20px]">
-                    <div class="grid justify-center items-center mb-4 lg:mb-0 lg:mr-5 bg-white rounded-full w-[100px] h-[100px] p-5">
-                      <img class="w-[50px] " src="img/speak.png" alt="speak">
-                    </div>
-                    <p class="text-center lg:text-left lg:text-[22px]">Inglês Avançado</p>
-                  </div>
-      
-                  <!--computing repair
-                    <div class="flex flex-col lg:inline-flex lg:flex-row flex-nowrap items-center my-[20px]">
-                      <div class="grid justify-center items-center mb-4 lg:mb-0 lg:mr-5 bg-white rounded-full w-[100px] h-[100px] p-5">
-                        <img class="w-[50px] " src="img/computing-repair.png" alt="php">
-                      </div>
-                      <p class="text-center lg:text-left lg:text-[22px]">Manutenção de Computadores</p>
-                    </div>
-                  -->
-                  
-                  <!--programming logic-->
-                  <div class="flex flex-col lg:inline-flex lg:flex-row flex-nowrap items-center my-[20px]">
-                    <div class="grid justify-center items-center mb-4 lg:mb-0 lg:mr-5 bg-white rounded-full w-[100px] h-[100px] p-5">
-                      <img class="w-[50px] " src="img/gears.png" alt="gears">
-                    </div>
-                    <p class="text-center lg:text-left lg:text-[22px]">Conhecimento em lógica de programação e adaptação rápida a tecnologias</p>
-                  </div>
-      
-                  <!--soft skills-->
-                  <div class="flex flex-col lg:inline-flex lg:flex-row flex-nowrap items-center my-[20px]">
-                    <div class="grid justify-center items-center mb-4 lg:mb-0 lg:mr-5 bg-white rounded-full w-[100px] h-[100px] p-5">
-                      <img class="w-[50px] " src="img/abilities.png" alt="brain">
-                    </div>
-                    <p class="text-center lg:text-left lg:text-[22px]">Conhecimento em métodologias de desenvolvimento agéis como SCRUM e KANBAN</p>
-                  </div>
-      
-                </div>
-                
-              </div>
-      
-            </div>
-      
-            <!--talk to me / download resume-->
-            <div class="m-3">
-      
-              <div class="flex justify-center">
-                <!--talk to me-->
-                <div class="shadow-none hover:shadow-2xl w-[40%] p-5 rounded-3xl self-center">
-                  <a class="flex items-center flex-col" target="_blank" href="mailto:victordn.araujo@gmail.com">
-                    <img class="w-[52px] lg:w-[80px] mb-3" src="img/messenger.png" alt="mandar-email">
-                    <p class="text-center text-[#006699]">Se você ter alguma dúvida, me mande um email!</p>
-                  </a>
-                </div>
-      
-                <!--see resume-->
-                <div class="shadow-none hover:shadow-2xl w-[40%] p-5 rounded-3xl self-center	">
-                  <a class="flex items-center flex-col" target="_blank" href="https://drive.google.com/file/d/1UP5WPYKOxPEYs9XG2PMgCZe62dVl58Wn/view?usp=sharing">
-                    <img class="w-[52px] lg:w-[80px] mb-3" src="img/resume.png" alt="baixar-currículo">
-                    <p class="text-center text-[#006699]">Quer mais detalhes? Visualize meu currículo.</p>
-                  </a>
-                </div>
-              </div>
-      
-            </div>
-      
-            <!--footer-->
-            <div class="text-center">
-              <p class="text-[#dae1e5]">Victor Daniel © 2026</p>
-            </div>
-      
-          </div>
-    </main>
-
-    <!--flickity js-->
-    <script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
-    <!--js carrousel-->
-    <script src="js/carrousel.js"></script>
-    <!--js mobile menu-->
-    <script src="js/mobile-menu.js"></script>
-    <!-- DOM das midias dos projetos que tem midias -->
-    <script src="js/media-dom.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
