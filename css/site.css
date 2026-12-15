@@ -24,7 +24,7 @@
 
   /* Tipografia fluida — Nunito é a fonte da marca */
   --font-sans: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --fs-display: clamp(2.5rem, 1.85rem + 3vw, 4.25rem);
+  --fs-display: clamp(2rem, 1.55rem + 2.1vw, 3.25rem);
   --fs-h2: clamp(1.8rem, 1.45rem + 1.5vw, 2.6rem);
   --fs-h3: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
   --fs-lead: clamp(1.05rem, 1rem + 0.45vw, 1.3rem);
@@ -340,6 +340,29 @@ img {
   font-weight: 900;
   letter-spacing: -0.02em;
   color: var(--color-ink);
+  min-height: 2.16em;
+}
+
+/* Cursor do efeito typewriter do título do hero */
+.typing-cursor {
+  display: inline-block;
+  width: 0.09em;
+  height: 0.72em;
+  margin-left: 0.08em;
+  vertical-align: -0.08em;
+  background: var(--color-accent-strong);
+  animation: typing-blink 1s step-end infinite;
+}
+
+@keyframes typing-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-cursor {
+    display: none;
+  }
 }
 
 .hero__photo-frame {

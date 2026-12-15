@@ -92,6 +92,98 @@
 
   closeButton?.addEventListener("click", () => dialog.close());
 
+  /* ---------- Título do hero: efeito typewriter com frases rotativas ---------- */
+  const typedEl = document.querySelector("[data-typed]");
+  if (typedEl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    /* Cada frase é digitada sempre em duas linhas (a = linha 1, b = linha 2) */
+    const phrases = [
+      { a: "Desenvolvedor de", b: "software fullstack" },
+      { a: "Desenvolvimento", b: "ponta-a-ponta" },
+      { a: "Softwares de", b: "pagamento" },
+      { a: "Especialista em", b: "IA e automações" },
+      { a: "Back-end robusto", b: "e escalável" },
+    ];
+
+    /* Renderiza o texto atual: quebra de linha fixa na linha 1 da frase
+       e última palavra da frase em gradiente */
+    const renderTyped = (text, splitIndex) => {
+      const makeGradient = (word) => {
+        const span = document.createElement("span");
+        span.className = "gradient-text";
+        span.textContent = word;
+        return span;
+      };
+
+      if (text.length <= splitIndex) {
+        const lastSpace = text.lastIndexOf(" ");
+        if (lastSpace < 0) {
+          typedEl.textContent = text;
+          return;
+        }
+        typedEl.replaceChildren(
+          document.createTextNode(text.slice(0, lastSpace + 1)),
+          makeGradient(text.slice(lastSpace + 1)),
+        );
+        return;
+      }
+
+      const firstLine = text.slice(0, splitIndex);
+      const rest = text.slice(splitIndex + 1);
+      const lastSpace = rest.lastIndexOf(" ");
+      if (lastSpace < 0) {
+        typedEl.replaceChildren(
+          document.createTextNode(firstLine),
+          document.createElement("br"),
+          makeGradient(rest),
+        );
+        return;
+      }
+      typedEl.replaceChildren(
+        document.createTextNode(firstLine),
+        document.createElement("br"),
+        document.createTextNode(rest.slice(0, lastSpace + 1)),
+        makeGradient(rest.slice(lastSpace + 1)),
+      );
+    };
+    const TYPE_MS = 65;
+    const DELETE_MS = 32;
+    const PAUSE_TYPED_MS = 1900;
+    const PAUSE_EMPTY_MS = 350;
+
+    let phraseIndex = 0;
+    let charIndex = phrases[0].a.length + 1 + phrases[0].b.length;
+    let deleting = false;
+
+    const typeTick = () => {
+      const phraseObj = phrases[phraseIndex];
+      const phrase = `${phraseObj.a} ${phraseObj.b}`;
+
+      if (!deleting) {
+        charIndex += 1;
+        renderTyped(phrase.slice(0, charIndex), phraseObj.a.length);
+        if (charIndex >= phrase.length) {
+          deleting = true;
+          setTimeout(typeTick, PAUSE_TYPED_MS);
+          return;
+        }
+        setTimeout(typeTick, TYPE_MS);
+        return;
+      }
+
+      charIndex -= 1;
+      renderTyped(phrase.slice(0, charIndex), phraseObj.a.length);
+      if (charIndex <= 0) {
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        setTimeout(typeTick, PAUSE_EMPTY_MS);
+        return;
+      }
+      setTimeout(typeTick, DELETE_MS);
+    };
+
+    setTimeout(typeTick, PAUSE_TYPED_MS);
+  }
+
   /* ---------- Avatar "Sobre": segue o mouse dentro do card ---------- */
   const avatar = document.querySelector("[data-avatar]");
   const avatarCard = avatar?.closest("article");
