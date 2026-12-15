@@ -103,12 +103,27 @@ body {
 
 .footer-wave {
   line-height: 0;
+  /* Sobrepõe 1px do footer-inner no fim do SVG: sem isso, altura
+     fracionária do SVG deixa uma linha de 1px vazando entre os dois */
+  margin-bottom: -1px;
 }
 
 .footer-wave svg {
   display: block;
   width: 100%;
   height: clamp(3.5rem, 9vw, 7rem);
+}
+
+/* No mobile, sem borda/onda no topo do footer (como o arco do topo):
+   o fundo branco some junto para não sobrar uma aresta reta no lugar */
+@media (max-width: 40rem) {
+  .footer-wave {
+    display: none;
+  }
+
+  .footer-inner {
+    background: transparent;
+  }
 }
 
 body > main,
