@@ -92,7 +92,8 @@ body {
   }
 }
 
-/* Footer com wave section divider no topo (branco, como o arco do topo) */
+/* Footer com barriga circular no topo (branco, espelho do arco do topo:
+   a curva sobe no centro, como o arco desce no topo) */
 .site-footer {
   margin-top: clamp(3rem, 8vw, 5rem);
 }
@@ -111,10 +112,12 @@ body {
 .footer-wave svg {
   display: block;
   width: 100%;
-  height: clamp(3.5rem, 9vw, 7rem);
+  /* Mais alto que a antiga onda (teto 8rem): com o teto anterior a barriga
+     achatava nas telas largas; a 10vw ela mantém a proporção até ~1280px */
+  height: clamp(4rem, 10vw, 8rem);
 }
 
-/* No mobile, sem borda/onda no topo do footer (como o arco do topo):
+/* No mobile, sem borda/barriga no topo do footer (como o arco do topo):
    o fundo branco some junto para não sobrar uma aresta reta no lugar */
 @media (max-width: 40rem) {
   .footer-wave {
