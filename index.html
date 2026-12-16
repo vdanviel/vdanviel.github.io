@@ -275,6 +275,7 @@
             <li>Redução de 40% a 60% no tempo de processamento do checkout, com menos falhas nas transações.</li>
             <li>Checkout processando cerca de R$ 60 mil por mês em assinaturas, com experiência de pagamento mais estável e maior satisfação dos clientes.</li>
             <li>Desenvolvi um cron job diário (00h) que identifica assinaturas existentes no Safrapay mas ausentes no banco de dados e as registra automaticamente, garantindo a consistência das informações de cobrança, evitando 100% das divergências financeiras e eliminando a conferência manual.</li>
+            <li>Desenvolvi do zero um Web Service em Node.js centralizador dos serviços e operações da empresa, utilizando um framework próprio com CLI e arquitetura baseada no padrão Factory, permitindo a integração e alternância dinâmica entre múltiplos gateways de pagamento. Implementei integrações com AWS S3, DynamoDB, SQS e SES (Simple Email Service), além de SMTP, estruturando uma infraestrutura escalável para processamento de pagamentos, comunicação e gerenciamento dos serviços da empresa.</li>
           </ul>
           <ul class="mt-5 flex flex-wrap gap-2 pt-1" aria-label="Tecnologias usadas na Hermanos">
             <li class="chip"><img class="h-4 w-4" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="" width="16" height="16" loading="lazy">PHP</li>
