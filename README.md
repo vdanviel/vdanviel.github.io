@@ -1,7 +1,23 @@
-<p align="center"><a href="https://danviel.dev" target="_blank"><img src="img/logo.png" width="400" alt="Logo"></a></p>
+# Victor Daniel - Portfolio
 
-## About My Portfolio
+Personal portfolio site for Victor Daniel (vdanviel).
 
-My portfolio was made to introduce myself as a fullstack developer to the people. It is built with semantic HTML5, [Tailwind CSS](https://tailwindcss.com/), a small custom CSS design system (`css/site.css`, tokens in `:root`) and vanilla JavaScript (`js/main.js`) — no frameworks, no carousel libraries.
+Live site: https://danviel.dev/
 
-Sections: hero, about/stack bento grid, work experience, projects (with a native `<dialog>` media gallery), education and contact.
+## Sections
+- Hero (intro, CTA, and social links)
+- Selected projects (curated company and personal projects, including AI solutions)
+- About and tech stack
+- Work experience
+- Education and contact
+
+## Tech stack
+- Semantic HTML5
+- [Tailwind CSS](https://tailwindcss.com/) (CDN) + small custom CSS design system (`css/site.css`, tokens in `:root`)
+- Vanilla JavaScript (`js/main.js`) for the mobile menu and small UI behaviors
+
+## Local development
+This is a static site with no build step.
+
+1. Open `index.html` directly in a browser, or
+2. Serve the folder with any static server (for example: `python3 -m http.server`)
